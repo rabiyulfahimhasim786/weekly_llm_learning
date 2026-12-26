@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Assistant</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 680px; margin: 2rem auto; padding: 0 1rem; color: #1d2733; background: #f7f8f6; }
+  input, button { font: inherit; padding: .5rem .7rem; border: 1px solid #aab4b0; border-radius: 6px; }
+  button { background: #1f5c4d; color: #fff; border-color: #1f5c4d; cursor: pointer; }
+  button:disabled { opacity: .5; }
+  form[hidden] { display: none !important; }
+  form { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
+  #question { flex: 1; min-width: 200px; }
+  .message { background: #fff; border: 1px solid #dde2df; border-radius: 6px; padding: .7rem 1rem; margin: .6rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .you { background: #e5efeb; }
+  small { color: #55625d; display: block; }
+</style>
+<h1>College Assistant</h1>
+<form id="login">
+  <input id="username" aria-label="Username" placeholder="Username" autocomplete="username" required>
+  <input id="password" aria-label="Password" placeholder="Password" type="password" autocomplete="current-password" required>
+  <button>Log in</button>
+</form>
+<div id="messages" aria-live="polite"></div>
+<form id="chat" hidden>
+  <input id="question" aria-label="Question" placeholder="Ask about your record or a policy" minlength="3" maxlength="2000" required>
+  <button>Ask</button>
+</form>
+<script>
+  const $ = id => document.getElementById(id);
+  let token = null;
+  function show(text, kind = "", note = "") {
+    const box = document.createElement("div");
+    box.className = "message " + kind;
+    box.textContent = text;   // textContent, so an answer can never run as code
+    if (note) { const s = document.createElement("small"); s.textContent = note; box.append(s); }
+    $("messages").append(box);
+    box.scrollIntoView();
+  }
+  async function post(path, body) {
+    const headers = { "Content-Type": "application/json" };
+    if (token) headers.Authorization = "Bearer " + token;
+    const response = await fetch(path, { method: "POST", headers, body: JSON.stringify(body) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Please check what you typed");
+    return data;
+  }
+  $("login").onsubmit = async event => {
+    event.preventDefault();
+    try {
+      token = (await post("/login", { username: $("username").value, password: $("password").value })).token;
+      $("login").hidden = true; $("chat").hidden = false;
+      show("Hello " + $("username").value + ". What would you like to know?");
+      $("question").focus();
+    } catch (error) { show(error.message); }
+  };
+  $("chat").onsubmit = async event => {
+    event.preventDefault();
+    const question = $("question").value, button = event.target.querySelector("button");
+    show(question, "you"); $("question").value = ""; button.disabled = true;
+    try {
+      const data = await post("/chat", { question });
+      show(data.answer, "", "Tools used: " + (data.tools_used.join(", ") || "none"));
+    } catch (error) { show(error.message); }
+    button.disabled = false;
+  };
+</script>
+</html>

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "question": "What is the lowest attendance that lets me sit the semester exams?",
+    "source": "attendance.md",
+    "must_mention": "75%"
+  },
+  {
+    "id": 2,
+    "question": "My attendance is 68 percent. Is there anything I can do?",
+    "source": "attendance.md",
+    "must_mention": "condonation"
+  },
+  {
+    "id": 3,
+    "question": "I was ill last week. How soon must I hand in the doctor's note?",
+    "source": "attendance.md",
+    "must_mention": "7 days"
+  },
+  {
+    "id": 4,
+    "question": "What happens if I walk into class 20 minutes late?",
+    "source": "attendance.md",
+    "must_mention": "absent"
+  },
+  {
+    "id": 5,
+    "question": "What is the biggest fine for paying tuition late?",
+    "source": "fees.md",
+    "must_mention": "3,000"
+  },
+  {
+    "id": 6,
+    "question": "If I drop out after three weeks, how much tuition do I get back?",
+    "source": "fees.md",
+    "must_mention": "50%"
+  },
+  {
+    "id": 7,
+    "question": "Can I spread what I still owe over several months?",
+    "source": "fees.md",
+    "must_mention": "four"
+  },
+  {
+    "id": 8,
+    "question": "How much does it cost to have my paper marked again?",
+    "source": "examinations.md",
+    "must_mention": "500"
+  },
+  {
+    "id": 9,
+    "question": "What do I need to bring to an exam?",
+    "source": "examinations.md",
+    "must_mention": "hall ticket"
+  },
+  {
+    "id": 10,
+    "question": "I failed two subjects. Do I have to repeat the whole semester?",
+    "source": "examinations.md",
+    "must_mention": "supplementary"
+  },
+  {
+    "id": 11,
+    "question": "How many books can an undergraduate take home?",
+    "source": "library.md",
+    "must_mention": "4 books"
+  },
+  {
+    "id": 12,
+    "question": "Can I bring a small heater to my hostel room?",
+    "source": "hostel.md",
+    "must_mention": "not allowed"
+  },
+  {
+    "id": 13,
+    "question": "What is the family income limit for financial help with tuition?",
+    "source": "scholarships.md",
+    "must_mention": "300,000"
+  },
+  {
+    "id": 14,
+    "question": "Could low attendance make me lose my scholarship?",
+    "source": "scholarships.md",
+    "must_mention": "80%"
+  },
+  {
+    "id": 15,
+    "question": "How long can I use my college email after I graduate?",
+    "source": "it_and_accounts.md",
+    "must_mention": "12 months"
+  },
+  {
+    "id": 16,
+    "question": "Where can I park my motorbike on campus?",
+    "source": null,
+    "must_mention": null
+  },
+  {
+    "id": 17,
+    "question": "Who is the principal of the college?",
+    "source": null,
+    "must_mention": null
+  },
+  {
+    "id": 18,
+    "question": "What is the salary of a first-year lecturer?",
+    "source": null,
+    "must_mention": null
+  },
+  {
+    "id": 19,
+    "question": "Does the college run a swimming pool?",
+    "source": null,
+    "must_mention": null
+  },
+  {
+    "id": 20,
+    "question": "Which companies visited for job placements last year?",
+    "source": null,
+    "must_mention": null
+  }
+]
